@@ -1,0 +1,39 @@
+<div style="max-width: 600px; margin: 2rem auto; padding: 2rem; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+  <h2 style="text-align: center; margin-bottom: 1rem;">
+    Weather for <%= @weather[:location] || @searched_location %>
+  </h2>
+
+  <% if @weather[:error] %>
+    <p style="color: red; text-align: center;"><%= @weather[:error] %></p>
+  <% else %>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center;">
+      <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+        🌡 <strong>Temperature:</strong>
+        <p><%= @weather[:temp] %> °C</p>
+      </div>
+
+      <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+        🔼 <strong>High:</strong>
+        <p><%= @weather[:high] %> °C</p>
+      </div>
+
+      <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+        🔽 <strong>Low:</strong>
+        <p><%= @weather[:low] %> °C</p>
+      </div>
+
+      <div style="padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+        ☁️ <strong>Condition:</strong>
+        <p><%= @weather[:description].capitalize %></p>
+      </div>
+    </div>
+
+    <p style="margin-top: 1rem; text-align: center;">
+      <em><%= @weather[:cached] ? "⚡ From Cache (30 min)" : "🔄 Fresh API Call" %></em>
+    </p>
+  <% end %>
+
+  <div style="text-align: center; margin-top: 1.5rem;">
+    <%= link_to "⬅ Back", root_path, style: "color: #007BFF; text-decoration: none; font-weight: bold;" %>
+  </div>
+</div>

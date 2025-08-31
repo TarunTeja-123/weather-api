@@ -1,0 +1,14 @@
+<div style="max-width: 600px; margin: 2rem auto; padding: 2rem; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+  <h1 style="text-align: center; margin-bottom: 1.5rem;">🌦 Weather Forecast</h1>
+
+  <%= form_with url: weather_path, method: :get, local: true, html: { style: "display: flex; gap: 10px;" } do %>
+    <%= text_field_tag :location, params[:location], placeholder: "Enter City / Address / ZIP", 
+        style: "flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc;" %>
+    <%= submit_tag "Get Weather", 
+        style: "background: #007BFF; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer;" %>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <p style="margin-top: 1rem; color: red; text-align: center;"><%= flash[:alert] %></p>
+  <% end %>
+</div>
